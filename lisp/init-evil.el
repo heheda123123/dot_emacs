@@ -981,6 +981,7 @@ If N > 0 and in js, only occurrences in current N lines are renamed."
 ;; then press "char" to contract, "x" to expand
 (with-eval-after-load 'evil
 
+
   (defun open-newline-below (arg)
       "Move to the next line (like vi) and then opens a line."
       (interactive "p")
@@ -991,6 +992,8 @@ If N > 0 and in js, only occurrences in current N lines are renamed."
           (indent-according-to-mode)
           (beginning-of-line)))
   (evil-define-key '(normal visual motion) 'global (kbd "RET") 'open-newline-below)
+  ;; (evil-define-key '(insert) 'global (kbd "C-S-v") 'evil-paste-after)
+  (evil-define-key '(insert) 'global (kbd "C-y") 'yank)
   (define-key evil-normal-state-map (kbd "C-u") 'evil-scroll-up)
 
   ;; replace undo-tree with undo-fu

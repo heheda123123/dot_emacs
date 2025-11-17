@@ -71,6 +71,7 @@
 (setq my-lightweight-mode-p (and (boundp 'startup-now) (eq startup-now t)))
 
 (global-set-key (kbd "C-c C-c") 'compile)
+(setq magit-git-executable "C:\\Program Files\\Git\\mingw64\\libexec\\git-core\\git.exe")
 
 
 ;; (defun my-load-path-cache-load ()
@@ -197,7 +198,7 @@
     (my-add-subdirs-to-load-path (file-name-as-directory my-site-lisp-dir)))
 
   (require-init 'init-no-byte-compile t)
- 
+
   (unless my-lightweight-mode-p
     ;; @see https://www.reddit.com/r/emacs/comments/4q4ixw/how_to_forbid_emacs_to_touch_configuration_files/
     ;; See `custom-file' for details.
@@ -206,7 +207,8 @@
 
     ;; my personal setup, other major-mode specific setup need it.
     ;; It's dependent on *.el in `my-site-lisp-dir'
-    (my-run-with-idle-timer 1 (lambda () (load "~/.custom.el" t nil)))))
+    ;;(my-run-with-idle-timer 1 (lambda () (load "~/.custom.el" t nil)))
+    ))
 
 
 ;; @see https://www.reddit.com/r/emacs/comments/55ork0/is_emacs_251_noticeably_slower_than_245_on_windows/

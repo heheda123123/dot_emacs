@@ -1,24 +1,24 @@
 ;; -*- coding: utf-8; lexical-binding: t; -*-
 
-(defun my-show-scratch-buffer-message ()
-  "Show something in scratch buffer."
-  (let* ((fortune-prog (or (executable-find "fortune-zh")
-                           (executable-find "fortune"))))
-    (cond
-     (fortune-prog
-      (format
-       ";; %s\n\n"
-       (replace-regexp-in-string
-        "\n" "\n;; " ; comment each line
-        (replace-regexp-in-string
-         "\\(\n$\\|\\|\\[m *\\|\\[[0-9][0-9];?[0-9]?m *\\|\\[;m\\)" ""    ; remove trailing line break
-         (shell-command-to-string (concat "FORTUNEZH_NOCOLOR=1 " fortune-prog))))))
-     (t
-      (concat ";; Happy hacking "
-              (or user-login-name "")
-              " - Emacs loves you!\n\n")))))
+;; (defun my-show-scratch-buffer-message ()
+;;   "Show something in scratch buffer."
+;;   (let* ((fortune-prog (or (executable-find "fortune-zh")
+;;                            (executable-find "fortune"))))
+;;     (cond
+;;      (fortune-prog
+;;       (format
+;;        ";; %s\n\n"
+;;        (replace-regexp-in-string
+;;         "\n" "\n;; " ; comment each line
+;;         (replace-regexp-in-string
+;;          "\\(\n$\\|\\|\\[m *\\|\\[[0-9][0-9];?[0-9]?m *\\|\\[;m\\)" ""    ; remove trailing line break
+;;          (shell-command-to-string (concat "FORTUNEZH_NOCOLOR=1 " fortune-prog))))))
+;;      (t
+;;       (concat ";; Happy hacking "
+;;               (or user-login-name "")
+;;               " - Emacs loves you!\n\n")))))
 
-(setq-default initial-scratch-message (my-show-scratch-buffer-message))
+(setq-default initial-scratch-message ";; Happy Hacking\n")
 
 ;; A quick way to jump to the definition of a function given its key binding
 (global-set-key (kbd "C-h K") 'find-function-on-key)

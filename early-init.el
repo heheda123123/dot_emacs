@@ -61,6 +61,8 @@
 
 (setq load-suffixes '(".elc" ".el"))
 (setq load-file-rep-suffixes '(""))
+(setq company-cmake-executable "c:\\Users\\Administrator\\scoop\\shims\\cmake.exe")
+(setq trusted-content :all)
 
 (provide 'early-init)
 ;;; early-init.el ends here
