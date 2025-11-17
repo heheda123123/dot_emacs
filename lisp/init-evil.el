@@ -11,7 +11,7 @@
       undo-outer-limit 8000000)
 
 ;; {{ @see https://github.com/timcharper/evil-surround for tutorial
-(my-run-with-idle-timer 2 #'global-evil-surround-mode)
+(my-run-with-idle-timer 5 #'global-evil-surround-mode)
 (with-eval-after-load 'evil-surround
   (defun evil-surround-prog-mode-hook-setup ()
     "Set up surround shortcuts."
@@ -944,7 +944,7 @@ If N > 0 and in js, only occurrences in current N lines are renamed."
 ;; }}
 
 ;; {{ `evil-matchit'
-(my-run-with-idle-timer 2 #'global-evil-matchit-mode)
+(my-run-with-idle-timer 3 #'global-evil-matchit-mode)
 ;; }}
 
 ;; {{ evil-exchange

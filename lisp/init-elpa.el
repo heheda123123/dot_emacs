@@ -47,7 +47,7 @@
   '(ace-window ; latest stable is released on year 2014
     ace-pinyin
     pos-tip
-    ;; zenburn-theme
+    zenburn-theme
     kotlin-mode ; no package on stable.melpa.org
     racket-mode
     auto-package-update
@@ -221,7 +221,7 @@ If NO-REFRESH is nil, `package-refresh-contents' is called."
 ;; Fire up package.el and ensure the following packages are installed.
 ;;------------------------------------------------------------------------------
 
-;; (require-package 'zenburn-theme)
+(require-package 'zenburn-theme)
 (require-package 'compat)
 (require-package 'async)
 ; color-theme 6.6.1 in elpa is buggy

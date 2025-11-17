@@ -36,7 +36,7 @@
 
 ;; don't GC during startup to save time
 (unless (bound-and-true-p my-computer-has-smaller-memory-p)
-  (setq gc-cons-percentage 0.6)
+  (setq gc-cons-percentage 1)
   (setq gc-cons-threshold most-positive-fixnum))
 
 ;; {{ emergency security fix
@@ -155,7 +155,7 @@
   (require-init 'init-term-mode)
   (require-init 'init-web-mode t)
   (require-init 'init-company t)
-  (require-init 'init-chinese t) ;; cannot be idle-required
+  ;;(require-init 'init-chinese t) ;; cannot be idle-required
   ;; need statistics of keyfreq asap
   ;;(require-init 'init-keyfreq t)
   ;;(require-init 'init-httpd t)
@@ -165,7 +165,7 @@
   ;; don't play with color-theme in light weight mode
   ;; color themes are already installed in `init-elpa.el'
   ;;(require-init 'init-theme)
-  ;;(load-theme 'zenburn t)
+  (load-theme 'zenburn t)
 
   ;; essential tools
   (require-init 'init-essential)
@@ -183,7 +183,7 @@
   (require-init 'init-hydra) ; hotkey is required everywhere
   ;; use evil mode (vi key binding)
   (require-init 'init-evil) ; init-evil dependent on init-clipboard
-  (require-init 'init-pdf)
+  ;; (require-init 'init-pdf)
 
   ;; ediff configuration should be last so it can override
   ;; the key bindings in previous configuration
@@ -216,7 +216,7 @@
 ;; (setq garbage-collection-messages t) ; for debug
 (defun my-cleanup-gc ()
   "Clean up gc."
-  (setq gc-cons-threshold  (* 256 1024 1024)) ; 64M
+  (setq gc-cons-threshold  (* 256 1024 1024)) ; 
   (setq gc-cons-percentage 0.1) ; original value
   (garbage-collect))
 

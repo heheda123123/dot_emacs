@@ -39,7 +39,7 @@
 ;; @see https://www.reddit.com/r/emacs/comments/ofhket/further_boost_start_up_time_with_a_simple_tweak/
 ;; 10% speed up of startup for my configuration
 (unless my-computer-has-smaller-memory-p
-  (setq gc-cons-percentage 0.6)
+  (setq gc-cons-percentage 1)
   (setq gc-cons-threshold most-positive-fixnum))
 
 (setq inhibit-startup-message t)
@@ -56,8 +56,38 @@
         (font . "Hack Nerd Font-9.5")
         ))
 
-(when (boundp 'load-path-filter-function)
-  (setq load-path-filter-function #'load-path-filter-cache-directory-files))
+;; (when (boundp 'load-path-filter-function)
+;;   (setq load-path-filter-function #'load-path-filter-cache-directory-files))
+
+(defvar yy/cache-2 nil)
+
+(defun yy/load-cache ()
+  (setq yy/cache-2
+        (condition-case e
+            (car (read-from-string
+                  (with-temp-buffer
+                    (insert-file-contents
+                     (file-name-concat user-emacs-directory "ycache.eld"))
+                    (buffer-substring (point-min) (point-max)))))
+          (error nil))))
+            ;;(make-hash-table :test #'equal))))
+(yy/load-cache)
+
+(defun yy/load-path-filter (path file suffixes)
+  (if-let* ((ls (with-memoization (alist-get file yy/cache-2 nil nil #'equal)
+                  (let ((res (load-path-filter-cache-directory-files path file suffixes)))
+                    (if (eq res path) nil res)))))
+      ls path))
+
+(defun yy/write-cache ()
+  (interactive)
+  (when yy/cache-2
+    (with-temp-file (file-name-concat user-emacs-directory "ycache.eld")
+      (pp yy/cache-2 (current-buffer)))))
+
+(yy/load-cache)
+
+(setq load-path-filter-function #'yy/load-path-filter)
 
 (setq load-suffixes '(".elc" ".el"))
 (setq load-file-rep-suffixes '(""))
